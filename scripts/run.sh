@@ -50,8 +50,8 @@ for i in ${!BACKBONES[@]}; do
             --pca_ev 0.99 \
             --agg_method "mean" \
             --outdir "results_ablations/" \
-            --use_graph_diffusion --diffusion_k 25 --diffusion_alpha 0.7 \
-            --bg_mask_method pca_normality
+            --bg_mask_method pca_normality \
+            --use_graph_diffusion --diffusion_k 25 --diffusion_alpha 0.5
     done
 
     for k in 1 2 4
@@ -67,12 +67,15 @@ for i in ${!BACKBONES[@]}; do
             --pca_ev 0.99 \
             --agg_method "mean" \
             --outdir "results_ablations/" \
-            --use_graph_diffusion --diffusion_k 25 --diffusion_alpha 0.5 \
-            --spatial_pca_weight 0.7 \
-            --bg_mask_method pca_normality
+            --spatial_pca_weight 0.5 \
+            --use_graph_diffusion --diffusion_k 25 --diffusion_alpha 0.5
     done
 
 done
 
 #            --save_anomaly_maps \
 #            --spatial_pca_neighborhood random
+#            --bg_mask_method pca_normality
+#            --spatial_pca_weight 0.5
+#            --use_graph_diffusion --diffusion_k 25 --diffusion_alpha 0.5
+
